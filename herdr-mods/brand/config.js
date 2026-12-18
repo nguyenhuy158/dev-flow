@@ -1,0 +1,9 @@
+export const SIDEBAR_ID = "sidebar";
+export const RAIL_MAX_PX = 160;
+export const DEFAULT_WIDTH_PX = 268;
+export const MACOS_RAIL_PX = 76;
+export const OTHER_RAIL_PX = 44;
+export const MACOS_TRAFFIC_LIGHTS_PX = 76;
+export const LOGO_PX = 24;
+export const ICON_PX = 15;
+export const BUTTON_PX = 26;

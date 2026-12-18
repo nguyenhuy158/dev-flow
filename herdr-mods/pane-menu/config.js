@@ -1,0 +1,11 @@
+export const SESSION_LABEL = "reopen.session";
+export const RIGHT_CLICK_LABEL = "herdr.right-click";
+export const RIGHT_CLICK_PROGRAM = "program";
+export const COPY_INFO = "copy-info";
+export const COPY_SCRIPT = 'printf %s "$1" | pbcopy';
+export const SHELL = "sh";
+export const SHELL_FLAGS = "-c";
+export const ICON_DIR = "mods/workspace-chrome";
+export const ICON_COPY = "mods/pane-menu/copy.svg";
+export const KEY_SEPARATOR = "-";
+export const MAC_KEYS = { cmd: "⌘", secondary: "⌘", ctrl: "⌃", alt: "⌥", shift: "⇧" };
