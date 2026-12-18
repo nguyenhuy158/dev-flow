@@ -32,4 +32,4 @@ Some mods need `python3` or the `hc` tool. The type file `gpui-kit.d.ts` comes f
 
 ## License
 
-No license is set yet. Ask the owner before you reuse the code.
+MIT. See the LICENSE file in the root of this repo.

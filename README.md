@@ -15,6 +15,10 @@ Tools and notes from a dev flow. This repo has links and short notes only.
 2. Read its README.
 3. Follow the link to the source and its license.
 
+## License
+
+MIT. See [LICENSE](LICENSE). It covers the code in this repo only. Linked projects keep their own licenses.
+
 ## For AI agents
 
 Read this file first. Then read the README in each folder.
