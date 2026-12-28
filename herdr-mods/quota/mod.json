@@ -1,1 +1,14 @@
-/Users/huyntq/Documents/skills/harness/herdr-app/mods/quota/mod.json
+{
+  "place": "none",
+  "title": "Quota",
+  "palette": [
+    {
+      "title": "Quota",
+      "command": "mod.open",
+      "args": {
+        "name": "quota"
+      },
+      "words": "claude codex usage limit"
+    }
+  ]
+}

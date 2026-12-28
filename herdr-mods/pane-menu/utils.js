@@ -1,4 +1,4 @@
-import { MAC_KEYS, KEY_SEPARATOR, SESSION_LABEL } from "./config.js";
+import { KEY_SEPARATOR, SESSION_LABEL } from "./config.js";
 
 const line = (label, value) => (value === null || value === undefined || value === "" ? null : `${label}: ${value}`);
 
@@ -25,10 +25,10 @@ export function paneInfo({ pane, term, space, tab }) {
   ].filter(Boolean).join("\n");
 }
 
-export function shortcutLabel(keys) {
+export function shortcutLabel(keys, names) {
   const stroke = (keys ?? "").split(/\s+/)[0];
   if (!stroke) return "";
   const parts = stroke.split(KEY_SEPARATOR);
   const key = parts.pop();
-  return parts.map((part) => MAC_KEYS[part.toLowerCase()] ?? part).join("") + key.toUpperCase();
+  return parts.map((part) => names[part.toLowerCase()] ?? part).join("") + key.toUpperCase();
 }

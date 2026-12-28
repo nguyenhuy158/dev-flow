@@ -1,19 +1,14 @@
-import { layout, panes, run, spaces } from "herdr";
+import { layout, run } from "herdr";
 
-const PR_BOARD_TAB_NAME = "PRs";
-const PR_BOARD_MOD = "pr-board";
 const PANEL_ID = "panel";
 const PANEL_STACK = "panel-body";
-const LAUNCHD_PANEL = "launchd";
 const REOPEN_PANEL = "reopen";
+const REOPEN_MOD = "reopen-tab";
+const REOPEN_ICON = "mods/tab-actions/rotate-ccw.svg";
 const CALENDAR_PANEL = "calendar";
-const COMMITMENTS_TAB_NAME = "Commitments";
-const COMMITMENTS_MOD = "commitments";
-const LAUNCHD_ICON = "mods/workspace-chrome/clock.svg";
-const PR_BOARD_ICON = "mods/status-plus/pull-request.svg";
-const REOPEN_ICON = "mods/status-plus/rotate-ccw.svg";
+const CALENDAR_MOD = "calendar";
 const CALENDAR_ICON = "mods/calendar/calendar.svg";
-const COMMITMENTS_ICON = "mods/status-plus/list-todo.svg";
+const OPEN_MOD = "mod.open";
 export const ACTION_ICON_SIZE = 14;
 
 function findNode(node, id) {
@@ -31,7 +26,11 @@ function panelShows(child) {
   return Boolean(panel && !panel.hidden && findNode(root, PANEL_STACK)?.active === child);
 }
 
-function togglePanel(child) {
+function openPanel(child, mod) {
+  if (!findNode(layout(), child)) {
+    run(OPEN_MOD, { name: mod });
+    return;
+  }
   if (panelShows(child)) {
     run("layout.hide", { id: PANEL_ID });
     return;
@@ -39,29 +38,15 @@ function togglePanel(child) {
   run("layout.select", { stack: PANEL_STACK, child });
   run("layout.show", { id: PANEL_ID });
 }
-function openCommitments() {
-  const space = spaces().find((item) => item.active);
-  const tabIds = new Set((space?.tabs ?? []).map((tab) => tab.id));
-  const board = panes().find((pane) => pane.mod === COMMITMENTS_MOD && tabIds.has(pane.tab));
-  if (board) run("tab.select", { id: board.tab });
-  else run("tab.new", { name: COMMITMENTS_TAB_NAME, mod: COMMITMENTS_MOD });
-}
-
-function openPrBoard() {
-  const board = panes().find((pane) => pane.mod === PR_BOARD_MOD);
-  if (board) run("tab.select", { id: board.tab });
-  else run("tab.new", { name: PR_BOARD_TAB_NAME, mod: PR_BOARD_MOD });
-}
 
 export const ACTIONS = [
-  { id: "reopen", label: "Reopen", icon: REOPEN_ICON, run: () => togglePanel(REOPEN_PANEL), on: () => panelShows(REOPEN_PANEL) },
-  { id: "pr-board", label: "PRs", icon: PR_BOARD_ICON, run: openPrBoard },
-  { id: "calendar", label: "Calendar", icon: CALENDAR_ICON, run: () => togglePanel(CALENDAR_PANEL), on: () => panelShows(CALENDAR_PANEL) },
-  { id: "commitments", label: "Commitments", icon: COMMITMENTS_ICON, run: openCommitments },
-  { id: "launchd", label: "Launchd", icon: LAUNCHD_ICON, run: () => togglePanel(LAUNCHD_PANEL), on: () => panelShows(LAUNCHD_PANEL) },
+  { id: "reopen", label: "Reopen", icon: REOPEN_ICON, run: () => openPanel(REOPEN_PANEL, REOPEN_MOD), on: () => panelShows(REOPEN_PANEL) },
+  { id: "calendar", label: "Calendar", icon: CALENDAR_ICON, run: () => openPanel(CALENDAR_PANEL, CALENDAR_MOD), on: () => panelShows(CALENDAR_PANEL) },
 ];
 export const STATUS_COMMAND = "herdr-app";
 export const STATUS_ARGS = ["status"];
+export const EVENT_APP_ERROR = "herdr status";
+export const EVENT_APP_CLEARED = "herdr status cleared";
 export const HEALTH_POLL_MS = 15000;
 export const NOTICE_TIMEOUT_MS = 8000;
 export const DOT_SIZE = 8;

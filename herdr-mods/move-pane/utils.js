@@ -1,4 +1,5 @@
-import { exec, run } from "herdr";
+import { run } from "herdr";
+import { exec } from "./log.js";
 import { HC, ENV, SENDER_ENV, SPACE_LABEL, TAB_LABEL, APP_LABEL, SESSION_LABEL, NEW_TAB_PREFIX, NEW_TAB_ID_BYTES, READY_POLL_MS, READY_TIMEOUT_MS, READY_STATUSES, AGENT_BINARIES } from "./config.js";
 
 const randomHex = (bytes) => Array.from({ length: bytes * 2 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
