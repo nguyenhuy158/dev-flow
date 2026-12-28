@@ -59,7 +59,9 @@ export const NO_EVENTS = "Nothing scheduled";
 export const GUEST_CAP = 8;
 export const DETAIL_GAP = 6;
 export const ORGANIZER_LABEL = "Organizer";
-export const OPEN_COMMAND = "open";
+export const OPEN_SHELL = "sh";
+export const OPEN_SHELL_FLAGS = "-c";
+export const OPEN_SCRIPT = 'if command -v xdg-open >/dev/null; then xdg-open "$1" >/dev/null 2>&1; else open "$1"; fi';
 export const HTTPS_PREFIX = "https://";
 export const GUEST_STATUS = {
   accepted: { icon: "check", color: "ansi2" },

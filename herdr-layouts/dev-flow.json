@@ -1,0 +1,609 @@
+{
+  "id": "root",
+  "cloned_from": {
+    "name": "main",
+    "version": "0.1.18"
+  },
+  "type": "row",
+  "options": {
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes.",
+      "default": "8",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "4": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 4
+              }
+            }
+          },
+          "work-body": {
+            "gap": 4,
+            "padding": 4
+          }
+        },
+        "12": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 12
+              }
+            }
+          },
+          "work-body": {
+            "gap": 12,
+            "padding": 12
+          }
+        },
+        "off": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 0
+              }
+            }
+          },
+          "work-body": {
+            "gap": 0,
+            "padding": 0
+          }
+        }
+      }
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "letter",
+      "choices": [
+        {
+          "value": "letter",
+          "label": "Letter"
+        },
+        {
+          "value": "color",
+          "label": "Color"
+        }
+      ]
+    },
+    "quota": {
+      "kind": "switch",
+      "label": "Quota",
+      "description": "Claude and Codex usage under the agents list.",
+      "default": true,
+      "set": {
+        "off": {
+          "quota": {
+            "hidden": true
+          }
+        }
+      }
+    },
+    "status_bar": {
+      "kind": "switch",
+      "label": "Status bar",
+      "description": "The bar under the panes.",
+      "default": true,
+      "set": {
+        "off": {
+          "status": {
+            "hidden": true
+          }
+        }
+      }
+    },
+    "sidebar_width": {
+      "kind": "choice",
+      "label": "Sidebar width",
+      "description": "Width of the left sidebar.",
+      "default": "268",
+      "choices": [
+        {
+          "value": "220",
+          "label": "Narrow"
+        },
+        {
+          "value": "268",
+          "label": "Normal"
+        },
+        {
+          "value": "320",
+          "label": "Wide"
+        }
+      ],
+      "set": {
+        "220": {
+          "sidebar": {
+            "size": {
+              "px": 220
+            }
+          }
+        },
+        "320": {
+          "sidebar": {
+            "size": {
+              "px": 320
+            }
+          }
+        }
+      }
+    },
+    "pane_corners": {
+      "kind": "choice",
+      "label": "Pane corners",
+      "description": "Corner radius of terminal panes.",
+      "default": "10",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Square"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        }
+      ],
+      "set": {
+        "0": {
+          "main": {
+            "content": {
+              "pane": {
+                "radius": 0
+              }
+            }
+          }
+        },
+        "6": {
+          "main": {
+            "content": {
+              "pane": {
+                "radius": 6
+              }
+            }
+          }
+        },
+        "14": {
+          "main": {
+            "content": {
+              "pane": {
+                "radius": 14
+              }
+            }
+          }
+        }
+      }
+    },
+    "terminal_padding": {
+      "kind": "choice",
+      "label": "Terminal padding",
+      "description": "Space around text inside a terminal.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "roomy",
+          "label": "Roomy"
+        }
+      ],
+      "set": {
+        "compact": {
+          "root": {
+            "terminal_padding": [
+              8,
+              6
+            ]
+          }
+        },
+        "roomy": {
+          "root": {
+            "terminal_padding": [
+              20,
+              16
+            ]
+          }
+        }
+      }
+    },
+    "font_size": {
+      "kind": "choice",
+      "label": "Font size",
+      "description": "Terminal text size. Default follows Settings.",
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "15",
+          "label": "15"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        }
+      ],
+      "set": {
+        "12": {
+          "root": {
+            "font_size": 12
+          }
+        },
+        "13": {
+          "root": {
+            "font_size": 13
+          }
+        },
+        "14": {
+          "root": {
+            "font_size": 14
+          }
+        },
+        "15": {
+          "root": {
+            "font_size": 15
+          }
+        },
+        "16": {
+          "root": {
+            "font_size": 16
+          }
+        }
+      }
+    },
+    "line_height": {
+      "kind": "choice",
+      "label": "Line height",
+      "description": "Space between terminal lines. Default follows Settings.",
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "1.1",
+          "label": "1.1"
+        },
+        {
+          "value": "1.2",
+          "label": "1.2"
+        },
+        {
+          "value": "1.3",
+          "label": "1.3"
+        }
+      ],
+      "set": {
+        "1.1": {
+          "root": {
+            "terminal_line_height": 1.1
+          }
+        },
+        "1.2": {
+          "root": {
+            "terminal_line_height": 1.2
+          }
+        },
+        "1.3": {
+          "root": {
+            "terminal_line_height": 1.3
+          }
+        }
+      }
+    },
+    "terminal_opacity": {
+      "kind": "choice",
+      "label": "Terminal opacity",
+      "description": "How much of the window shows through terminals.",
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": "Solid"
+        },
+        {
+          "value": "95",
+          "label": "95%"
+        },
+        {
+          "value": "90",
+          "label": "90%"
+        },
+        {
+          "value": "85",
+          "label": "85%"
+        }
+      ],
+      "set": {
+        "85": {
+          "root": {
+            "terminal_opacity": 0.85
+          }
+        },
+        "90": {
+          "root": {
+            "terminal_opacity": 0.9
+          }
+        },
+        "95": {
+          "root": {
+            "terminal_opacity": 0.95
+          }
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "brand"
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "spaces-plus"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "agents"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "quota",
+              "type": "block",
+              "content": {
+                "mod": "quota"
+              },
+              "size": {
+                "px": 110
+              },
+              "min": 120
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome",
+            "props": {
+              "footer": true
+            }
+          },
+          "size": {
+            "px": 69
+          }
+        }
+      ],
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "background": "chrome",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tab-bar",
+          "type": "row",
+          "size": {
+            "px": 42
+          },
+          "children": [
+            {
+              "id": "tabs",
+              "type": "block",
+              "content": {
+                "mod": "tabs"
+              },
+              "size": {
+                "weight": 1
+              },
+              "window_drag": true
+            },
+            {
+              "id": "tab-actions",
+              "type": "block",
+              "content": {
+                "mod": "tab-actions"
+              },
+              "size": {
+                "px": 112
+              }
+            }
+          ]
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "header": {
+                    "content": {
+                      "mod": "pane"
+                    },
+                    "reveal": "always",
+                    "height": 30,
+                    "position": "top"
+                  },
+                  "background": "background",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "focus": {
+                    "width": 1,
+                    "color": "accent"
+                  },
+                  "radius": 10,
+                  "gap": 8,
+                  "lone": true
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    },
+                    {
+                      "id": "reopen",
+                      "type": "block",
+                      "content": {
+                        "mod": "reopen-tab"
+                      }
+                    },
+                    {
+                      "id": "calendar",
+                      "type": "block",
+                      "content": {
+                        "mod": "calendar"
+                      }
+                    }
+                  ],
+                  "active": "files"
+                }
+              ],
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "max": 900,
+              "hidden": true
+            }
+          ],
+          "padding": 8,
+          "gap": 8
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "content": {
+            "mod": "workspace-status"
+          },
+          "size": {
+            "px": 34
+          }
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": "canvas",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "titlebar": "none",
+  "terminal_menu": "pane-menu",
+  "traffic_lights": [
+    12,
+    16
+  ]
+}

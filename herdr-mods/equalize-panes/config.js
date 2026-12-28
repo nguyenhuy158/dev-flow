@@ -1,18 +1,14 @@
-export const HC = "hc";
-export const SLEEP = "sleep";
-export const MS_PER_SECOND = 1000;
-export const SETTLE_MS = 250;
-export const MAX_MOVES = 24;
-export const TOLERANCE_CELLS = 1;
-export const START_PX_PER_CELL = { row: 8, column: 16 };
-export const DIRECTIONS = { row: { grow: "right", shrink: "left" }, column: { grow: "down", shrink: "up" } };
-export const LENGTH = { row: "cols", column: "rows" };
-export const ACROSS = { row: "rows", column: "cols" };
+export const PYTHON = "python3";
+export const SCRIPT = "mods/equalize-panes/equalize_panes.py";
+export const MACHINE_FLAG = "--machine";
 export const TITLE = "Equalize panes";
 export const WORKING = "Equalizing panes…";
-export const DONE = "Panes equalized";
-export const ONE_PANE = "Nothing to equalize: the tab has one pane";
-export const ZOOMED = "Unzoom the tab first";
-export const MOD_PANE = "Tabs with a mod pane are not supported";
-export const MIXED = "Only a tab split all side by side or all stacked can be equalized";
-export const STUCK = "Stopped before the panes were even";
+export const SUCCESS = "success";
+export const WARNING = "warning";
+export const FAILED = "Could not equalize the panes";
+export const NO_TAB = "No tab to equalize";
+export const MESSAGES = {
+  equalized: { body: "Panes equalized", level: SUCCESS },
+  already_even: { body: "Panes are already even", level: SUCCESS },
+  one_pane: { body: "Nothing to equalize: the tab has one pane", level: WARNING },
+};

@@ -1,1 +1,18 @@
-/Users/huyntq/Documents/skills/harness/herdr-app/mods/equalize-panes/mod.json
+{
+  "place": "none",
+  "title": "Equalize panes",
+  "overlay": {
+    "width": 320,
+    "height": 120
+  },
+  "palette": [
+    {
+      "title": "Equalize panes",
+      "command": "mod.open",
+      "args": {
+        "name": "equalize-panes"
+      },
+      "words": "equalize balance even pane size split resize"
+    }
+  ]
+}

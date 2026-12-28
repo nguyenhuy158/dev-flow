@@ -1,12 +1,13 @@
 # dev-flow
 
-Tools and notes from a dev flow. This repo has links and short notes only.
+Tools and notes from a dev flow. This repo has mods you can copy, links and short notes.
 
 ## What is inside
 
 | Folder | What it has |
 | --- | --- |
 | [herdr-mods](herdr-mods/README.md) | Mods for the Herdr app |
+| [herdr-layouts](herdr-layouts/dev-flow.json) | A Herdr layout that shows the mods |
 | [app-ports](app-ports/README.md) | Apps ported to new tools, like zalux-r |
 
 ## How to use
@@ -30,6 +31,7 @@ Do:
 - Work on a branch and open a pull request.
 
 Do not:
+- Add symlinks. Copy real files (`cp -RL`), and check with `find . -type l`.
 - Add secrets, tokens, keys or `.env` files.
 - Add personal data, company data, or paths from a local machine.
 - Force push or push to `main`.

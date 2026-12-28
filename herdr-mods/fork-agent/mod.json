@@ -1,1 +1,8 @@
-/Users/huyntq/Documents/skills/harness/herdr-app/mods/fork-agent/mod.json
+{
+  "place": "none",
+  "title": "Fork agent",
+  "overlay": { "width": 520, "height": 300 },
+  "palette": [
+    { "title": "Fork agent", "command": "mod.open", "args": { "name": "fork-agent" }, "words": "fork copy clone session handoff claude codex omp split" }
+  ]
+}

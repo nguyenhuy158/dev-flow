@@ -1,4 +1,4 @@
-import { exec } from "herdr";
+import { exec } from "./log.js";
 import { HELPER, HANDOFF_DIR, PYTHON, HC, APP_LABEL, SESSION_LABEL, AGENTS, HANDOFF_PROMPT } from "./config.js";
 
 export const agentOf = (app) => AGENTS.find((agent) => agent.app === app);

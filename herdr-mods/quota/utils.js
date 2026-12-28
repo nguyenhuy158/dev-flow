@@ -1,3 +1,5 @@
+import { SIDEBAR_ID, FULL_WIDTH, DOT_COUNT, FULL_PERCENT, TOOLTIP_BREAK, NO_DATA } from "./config.js";
+
 const SECONDS_PER_MINUTE = 60;
 const MINUTES_PER_HOUR = 60;
 const HOURS_PER_DAY = 24;
@@ -29,4 +31,17 @@ export function quotaWindowLabel(window) {
 
 export function quotaHelperError({ code, stderr }) {
   return stderr.trim() || `Quota helper exited with code ${code}`;
+}
+
+export function compactQuota(layout) {
+  const sidebar = layout?.children?.find((child) => child.id === SIDEBAR_ID);
+  return sidebar?.size?.px < FULL_WIDTH;
+}
+
+export function quotaSummary(provider, windows, error) {
+  const rows = windows.map((window) => `${quotaWindowName(window)} ${quotaWindowLabel(window)}`);
+  const percent = error ? 0 : Math.max(0, ...windows.map((window) => window.percent));
+  const dots = Math.round(Math.min(percent, FULL_PERCENT) * DOT_COUNT / FULL_PERCENT);
+  const detail = error || rows.join(TOOLTIP_BREAK) || NO_DATA;
+  return { percent, dots, tooltip: [provider.name, detail].join(TOOLTIP_BREAK) };
 }
